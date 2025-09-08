@@ -1,7 +1,12 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+BACKEND_URL = os.getenv("BACKEND_URL", "http://backend:8000")
+
 import streamlit as st
 import requests
 
-API_URL = "http://localhost:8000/ask"
+API_URL = "http://backend:8000/ask"
 
 st.title("🤖 AI Support Chatbot")
 

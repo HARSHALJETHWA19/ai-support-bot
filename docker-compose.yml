@@ -1,8 +1,10 @@
-version: '3.8'
+version: "3.8"
 
 services:
   backend:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: ai-support-bot-backend
     ports:
       - "8000:8000"
@@ -10,23 +12,30 @@ services:
       - .env
     volumes:
       - .:/app
+    restart: unless-stopped
 
-  streamlit:
-    build: .
+  frontend:
+    image: python:3.11-slim
     container_name: ai-support-bot-frontend
-    command: streamlit run frontend/streamlit_app.py --server.port=8501 --server.address=0.0.0.0
     ports:
       - "8501:8501"
     env_file:
       - .env
     volumes:
+      - ./frontend:/app/frontend
       - .:/app
+    working_dir: /app/frontend
+    command: ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
 
-  telegram-bot:
-    build: .
+  telegram:
+    build:
+      context: ./telegram_bot
+      dockerfile: Dockerfile
     container_name: ai-support-bot-telegram
-    command: python telegram_bot/bot.py
     env_file:
       - .env
     volumes:
-      - .:/app
+      - ./telegram_bot:/app
+    depends_on:
+      - backend
+    restart: unless-stopped

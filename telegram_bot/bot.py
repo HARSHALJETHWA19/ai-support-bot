@@ -25,3 +25,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+BACKEND_URL = os.getenv('BACKEND_URL', 'http://backend:8000')

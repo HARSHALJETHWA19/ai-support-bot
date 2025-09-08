@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from chat import ask_bot
+from .chat import ask_bot
 
 app = FastAPI()
 
